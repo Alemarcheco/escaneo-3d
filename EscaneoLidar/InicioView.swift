@@ -5,6 +5,7 @@ import RealityKit
 /// Pantalla principal: elegir tipo de escaneo o ver los guardados.
 struct InicioView: View {
     private let tieneLidar = ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
+    private let tieneTrueDepth = ARFaceTrackingConfiguration.isSupported
 
     var body: some View {
         NavigationStack {
@@ -35,6 +36,15 @@ struct InicioView: View {
                                icono: "camera.metering.matrix", color: .purple)
                     }
                     .disabled(!tieneLidar)
+
+                    NavigationLink {
+                        EscaneoDentaduraView()
+                    } label: {
+                        Opcion(titulo: "Dentadura",
+                               detalle: "Con la cámara frontal (Face ID), que mide mucho más fino de cerca que el LiDAR. Te ves en la pantalla mientras escaneas. Crea STL para imprimir.",
+                               icono: "mouth.fill", color: .pink)
+                    }
+                    .disabled(!tieneTrueDepth)
                 }
 
                 Section("Archivos") {

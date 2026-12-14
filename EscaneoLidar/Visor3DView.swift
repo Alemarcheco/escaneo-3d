@@ -74,7 +74,7 @@ struct Visor3DView: View {
         switch u.pathExtension.lowercased() {
         case "ply": return "Puntos"
         case "obj": return "Malla"
-        case "stl": return "STL"
+        case "stl": return u.lastPathComponent.contains("solido") ? "Sólido" : "STL"
         case "usdz": return u.lastPathComponent == "modelo.usdz" ? "Modelo" : "USDZ"
         default: return u.lastPathComponent
         }
