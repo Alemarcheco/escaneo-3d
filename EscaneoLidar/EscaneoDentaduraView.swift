@@ -319,6 +319,11 @@ struct EscaneoDentaduraView: View {
                 Menu {
                     Button { verAyuda = true } label: { Label("Cómo escanear", systemImage: "questionmark.circle") }
                     Toggle("Afinar alineación (ICP)", isOn: $control.usarICP)
+                    NavigationLink {
+                        FotosAModeloView()
+                    } label: {
+                        Label("Crear desde mis fotos", systemImage: "photo.stack")
+                    }
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }

@@ -45,6 +45,14 @@ struct InicioView: View {
                                icono: "mouth.fill", color: .pink)
                     }
                     .disabled(!tieneTrueDepth)
+
+                    NavigationLink {
+                        FotosAModeloView()
+                    } label: {
+                        Opcion(titulo: "Modelo desde mis fotos",
+                               detalle: "Eliges varias fotos que ya tomaste (de la boca, un modelo de yeso o cualquier objeto) y el iPhone crea el modelo 3D con textura.",
+                               icono: "photo.stack", color: .orange)
+                    }
                 }
 
                 Section("Archivos") {

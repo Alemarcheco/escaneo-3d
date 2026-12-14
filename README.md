@@ -9,6 +9,7 @@ App nativa para iPhone (Swift + ARKit + RealityKit) que usa el sensor **LiDAR** 
 | **Espacio / habitación** | ARKit reconstruye una malla en vivo con el LiDAR (se ve dibujada sobre la cámara). Al mismo tiempo junta una nube de puntos con el color de la cámara. | `malla.obj`, `malla.usdz`, `malla.stl`, `nube_puntos.ply` |
 | **Objeto con textura** | Object Capture de Apple: detectas el objeto, lo rodeas y el iPhone toma fotos solo. Luego el propio iPhone crea un modelo realista. | `modelo.usdz` (con textura) |
 | **Dentadura** | Cámara frontal **TrueDepth** (la de Face ID). Sigue tu cabeza, une ~15 mapas de profundidad por segundo en coordenadas de la cara, los afina con ICP y promedia en vóxeles de 0,35 mm. Luego "desenrolla" la arcada sobre un cilindro y arma la malla. | `dientes.stl` (mm), `dientes_solido.stl` (con grosor, para imprimir), `dientes.obj` (mm), `dientes.usdz`, `dientes_puntos.ply` |
+| **Modelo desde mis fotos** | Eliges fotos ya tomadas (Fotos o Archivos) y `PhotogrammetrySession` crea el modelo en el iPhone (calidad *reduced*, la única que Apple permite en iOS). Opción de separar el fondo y sensibilidad alta para superficies lisas. | `modelo.usdz` (con textura), `modelo.obj`, `modelo.stl` (escala aproximada) |
 | **Mis escaneos** | Ver en 3D y en realidad aumentada (Quick Look), compartir o borrar. Los archivos también están en *Archivos › En mi iPhone › Escáner 3D › Escaneos*. | |
 
 - La malla del modo Espacio es gris (sin textura): sirve para medir, planos, Blender, impresión 3D.
