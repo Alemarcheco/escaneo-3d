@@ -28,7 +28,7 @@ targets:
         CFBundleDisplayName: "Escáner 3D"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        NSCameraUsageDescription: "La cámara y el sensor LiDAR se usan para escanear en 3D."
+        NSCameraUsageDescription: "La cámara, el sensor LiDAR y la cámara frontal TrueDepth se usan para escanear en 3D."
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         UIRequiredDeviceCapabilities: [arkit]
