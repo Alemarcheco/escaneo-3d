@@ -61,6 +61,12 @@ final class ModeloFotos: ObservableObject {
         }
     }
 
+    /// Foto tomada por la captura automática.
+    func agregar(datos: Data, ext: String) {
+        let url = carpetaFotos.appendingPathComponent("auto_\(String(format: "%04d", cantidadFotos))_\(UUID().uuidString.prefix(6)).\(ext)")
+        if (try? datos.write(to: url)) != nil { cantidadFotos += 1 }
+    }
+
     /// Fotos desde la app Archivos (por ejemplo, pasadas desde la PC o tomadas con otra cámara).
     func agregar(archivos: [URL]) {
         for u in archivos {
@@ -146,15 +152,22 @@ struct FotosAModeloView: View {
     @State private var seleccion: [PhotosPickerItem] = []
     @State private var importar = false
     @State private var visor: [URL]?
+    @State private var verCaptura = false
 
     var body: some View {
         List {
             Section {
-                Text("Toma las fotos con la cámara normal y luego elígelas aquí. El iPhone las une en un modelo 3D con textura.")
+                Text("Toca «Tomar fotos automáticamente» y muévete despacio alrededor de los dientes: la app toma una foto cada momento. También puedes elegir fotos que ya tomaste. Luego el iPhone las une en un modelo 3D con textura.")
                     .font(.callout)
             }
 
             Section("1. Fotos (\(modelo.cantidadFotos))") {
+                Button {
+                    verCaptura = true
+                } label: {
+                    Label("Tomar fotos automáticamente", systemImage: "camera.badge.clock")
+                        .font(.headline)
+                }
                 PhotosPicker(selection: $seleccion, maxSelectionCount: 300, matching: .images) {
                     Label("Elegir de Fotos", systemImage: "photo.on.rectangle.angled")
                 }
@@ -228,6 +241,8 @@ struct FotosAModeloView: View {
         .fullScreenCover(isPresented: Binding(get: { visor != nil }, set: { if !$0 { visor = nil } })) {
             if let v = visor { Visor3DView(archivos: v) }
         }
-        .onDisappear { modelo.cancelar() }
+        .fullScreenCover(isPresented: $verCaptura) {
+            CapturaAutomaticaView(modelo: modelo)
+        }
     }
 }
